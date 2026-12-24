@@ -1,6 +1,6 @@
 # Docker for Developers: course code
 
-Complete, runnable code for every lesson of the revamped **Docker for Developers** course on Educative.
+The code you need to follow the **Docker for Developers** course on Educative.
 All examples use one case study, **SnipLink**, a URL shortener with a web front end, a Node.js API, PostgreSQL and Redis.
 
 Author: Mian Basam Ahmad ([Mian-Basam](https://github.com/Mian-Basam)) · License: MIT
@@ -17,8 +17,7 @@ Author: Mian Basam Ahmad ([Mian-Basam](https://github.com/Mian-Basam)) · Licens
 | `m11-profiles/` | The same slug service in Java, Node.js, PHP, .NET and Python |
 | `m12-running-containers/` | Kubernetes manifests for a local kind cluster |
 | `.github/workflows/` | GitHub Actions workflow that builds multi-platform images |
-| `educative/` | The Dockerfile for the Educative course environment and its Docker start-up script |
-| `lessons/` | One folder per lesson: a `README.md` with the lesson's complete code, commands and expected output, and a `commands.sh` that runs the commands from the right folder |
+| `lessons/` | One folder for each lesson that has code: a `README.md` with the lesson's complete code, commands and expected output, and a `commands.sh` that runs the commands from the right folder |
 
 ## How to use a lesson
 
@@ -28,24 +27,6 @@ Author: Mian Basam Ahmad ([Mian-Basam](https://github.com/Mian-Basam)) · Licens
 
 Steps marked **INTERACTIVE** in `commands.sh` either wait for input or keep running (for example `docker compose up` or `docker logs -f`). Stop them with Ctrl-C, or detach from `-it` containers with Ctrl-P Ctrl-Q.
 Lessons that publish images (Module 8) use variables such as `DOCKERHUB_USER` and `GITHUB_USER`. Set them first, for example `DOCKERHUB_USER=myname bash commands.sh`.
-
-## Educative course environment
-
-`educative/Dockerfile` builds the image that runs behind the course's Terminal widgets. It starts from Educative's `educative-ubuntu-microvm` base and adds:
-
-- Docker Engine with the `compose`, `buildx`, `scout` and rootless plugins, plus a `docker-compose` shim that calls Compose v2
-- `kubectl` and `kind` for Module 12
-- `curl`, `git`, `jq` and `sudo`, which the lessons call directly
-- the course code in `/usercode/docker-for-developers-code`, as a Git repository (the "Tags Matter" lesson runs `git rev-parse`)
-- `educative/start-docker.sh`, which starts `dockerd` when a terminal opens and waits until it answers
-
-Build it from the repository root:
-
-```bash
-docker build -f educative/Dockerfile -t docker-for-developers-env .
-```
-
-Tool versions are build arguments, for example `--build-arg KIND_VERSION=v0.33.0 --build-arg KUBECTL_MINOR=v1.36`.
 
 ## Quick start: the whole SnipLink stack
 
@@ -57,23 +38,12 @@ curl -s -X POST localhost:8080/api/links -H 'content-type: application/json' -d 
 # open http://localhost:8080
 ```
 
-## Reference codes
-
-Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP, Python) must return these codes:
-
-| URL | Length 4 | Length 7 | Length 9 |
-|---|---|---|---|
-| https://example.com | VzSQ | 0d8VzSQ | 050d8VzSQ |
-| https://docs.docker.com/compose/ | vtID | 0AQvtID | 120AQvtID |
-| https://www.educative.io/courses/docker-for-developers | piYC | la5piYC | 02la5piYC |
-
 ## Lessons
 
 ### Module 1: Before Getting Started
 
 | # | Lesson | Code files | Run it |
 |---|---|---|---|
-| 1 | [Introduction](lessons/m01-before-getting-started/01-introduction/README.md) | - | read only |
 | 2 | [Meet SnipLink: The App We'll Containerize](lessons/m01-before-getting-started/02-meet-sniplink-the-app-we-ll-containerize/README.md) | 1 | [`commands.sh`](lessons/m01-before-getting-started/02-meet-sniplink-the-app-we-ll-containerize/commands.sh) |
 
 ### Module 2: Why Docker?
@@ -82,10 +52,7 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 |---|---|---|---|
 | 1 | [A DevOps Enabler Tool](lessons/m02-why-docker/01-a-devops-enabler-tool/README.md) | - | [`commands.sh`](lessons/m02-why-docker/01-a-devops-enabler-tool/commands.sh) |
 | 2 | [Solves Dependency Conflicts](lessons/m02-why-docker/02-solves-dependency-conflicts/README.md) | - | [`commands.sh`](lessons/m02-why-docker/02-solves-dependency-conflicts/commands.sh) |
-| 3 | [Allows Easy Scaling Up](lessons/m02-why-docker/03-allows-easy-scaling-up/README.md) | - | see README |
 | 4 | [Allows Seamless Upgrades](lessons/m02-why-docker/04-allows-seamless-upgrades/README.md) | - | [`commands.sh`](lessons/m02-why-docker/04-allows-seamless-upgrades/commands.sh) |
-| 5 | [International Commerce Already Uses Containers](lessons/m02-why-docker/05-international-commerce-already-uses-containers/README.md) | - | read only |
-| 6 | [Quiz](lessons/m02-why-docker/06-quiz/README.md) | - | read only |
 
 ### Module 3: Get Docker up and Running
 
@@ -95,12 +62,6 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 2 | [Community on a Developer or CI Machine](lessons/m03-get-docker-up-and-running/02-community-on-a-developer-or-ci-machine/README.md) | - | [`commands.sh`](lessons/m03-get-docker-up-and-running/02-community-on-a-developer-or-ci-machine/commands.sh) |
 | 3 | [Rootless Docker and Docker Desktop Alternatives](lessons/m03-get-docker-up-and-running/03-rootless-docker-and-docker-desktop-alternatives/README.md) | - | [`commands.sh`](lessons/m03-get-docker-up-and-running/03-rootless-docker-and-docker-desktop-alternatives/commands.sh) |
 
-### Module 4: Basic Concepts
-
-| # | Lesson | Code files | Run it |
-|---|---|---|---|
-| 1 | [Basic Concepts](lessons/m04-basic-concepts/01-basic-concepts/README.md) | 1 | see README |
-| 2 | [Quiz](lessons/m04-basic-concepts/02-quiz/README.md) | - | read only |
 
 ### Module 5: Use Docker Images
 
@@ -112,11 +73,9 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 4 | [More About Docker Run](lessons/m05-use-docker-images/04-more-about-docker-run/README.md) | - | [`commands.sh`](lessons/m05-use-docker-images/04-more-about-docker-run/commands.sh) |
 | 5 | [Getting Inside a Running Container with docker exec](lessons/m05-use-docker-images/05-getting-inside-a-running-container-with-docker-exec/README.md) | - | [`commands.sh`](lessons/m05-use-docker-images/05-getting-inside-a-running-container-with-docker-exec/commands.sh) |
 | 6 | [Running a Server Container](lessons/m05-use-docker-images/06-running-a-server-container/README.md) | - | [`commands.sh`](lessons/m05-use-docker-images/06-running-a-server-container/commands.sh) |
-| 7 | [Exercise: Run a Server Container](lessons/m05-use-docker-images/07-exercise-run-a-server-container/README.md) | - | read only |
 | 8 | [Exercise Solution](lessons/m05-use-docker-images/08-exercise-solution/README.md) | - | [`commands.sh`](lessons/m05-use-docker-images/08-exercise-solution/commands.sh) |
 | 9 | [Using Volumes](lessons/m05-use-docker-images/09-using-volumes/README.md) | - | [`commands.sh`](lessons/m05-use-docker-images/09-using-volumes/commands.sh) |
 | 10 | [Where Do Images Come From?](lessons/m05-use-docker-images/10-where-do-images-come-from/README.md) | - | [`commands.sh`](lessons/m05-use-docker-images/10-where-do-images-come-from/commands.sh) |
-| 11 | [Quiz](lessons/m05-use-docker-images/11-quiz/README.md) | - | read only |
 
 ### Module 6: Create Docker Images
 
@@ -125,7 +84,6 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 1 | [Creating a Simple Image](lessons/m06-create-docker-images/01-creating-a-simple-image/README.md) | 1 | [`commands.sh`](lessons/m06-create-docker-images/01-creating-a-simple-image/commands.sh) |
 | 2 | [Creating an Image Including Files](lessons/m06-create-docker-images/02-creating-an-image-including-files/README.md) | 4 | [`commands.sh`](lessons/m06-create-docker-images/02-creating-an-image-including-files/commands.sh) |
 | 3 | [Images Are Created Locally](lessons/m06-create-docker-images/03-images-are-created-locally/README.md) | - | [`commands.sh`](lessons/m06-create-docker-images/03-images-are-created-locally/commands.sh) |
-| 4 | [Exercise: Build an Image and Run It](lessons/m06-create-docker-images/04-exercise-build-an-image-and-run-it/README.md) | 1 | see README |
 | 5 | [Exercise Solution](lessons/m06-create-docker-images/05-exercise-solution/README.md) | 1 | [`commands.sh`](lessons/m06-create-docker-images/05-exercise-solution/commands.sh) |
 | 6 | [Tags Matter](lessons/m06-create-docker-images/06-tags-matter/README.md) | - | [`commands.sh`](lessons/m06-create-docker-images/06-tags-matter/commands.sh) |
 | 7 | [Parameters as Environment Variables](lessons/m06-create-docker-images/07-parameters-as-environment-variables/README.md) | 2 | [`commands.sh`](lessons/m06-create-docker-images/07-parameters-as-environment-variables/commands.sh) |
@@ -135,8 +93,6 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 11 | [Dockerfile Instructions in Depth](lessons/m06-create-docker-images/11-dockerfile-instructions-in-depth/README.md) | 2 | [`commands.sh`](lessons/m06-create-docker-images/11-dockerfile-instructions-in-depth/commands.sh) |
 | 12 | [Storage](lessons/m06-create-docker-images/12-storage/README.md) | 2 | [`commands.sh`](lessons/m06-create-docker-images/12-storage/commands.sh) |
 | 13 | [Networking](lessons/m06-create-docker-images/13-networking/README.md) | - | [`commands.sh`](lessons/m06-create-docker-images/13-networking/commands.sh) |
-| 14 | [Learning More](lessons/m06-create-docker-images/14-learning-more/README.md) | - | read only |
-| 15 | [Quiz](lessons/m06-create-docker-images/15-quiz/README.md) | - | read only |
 
 ### Module 7: Multi-Container Apps with Docker Compose
 
@@ -149,23 +105,18 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 5 | [Profiles and Multiple Compose Files](lessons/m07-multi-container-apps-with-docker-compose/05-profiles-and-multiple-compose-files/README.md) | 1 | [`commands.sh`](lessons/m07-multi-container-apps-with-docker-compose/05-profiles-and-multiple-compose-files/commands.sh) |
 | 6 | [Exercise: Add a Web Front End to SnipLink](lessons/m07-multi-container-apps-with-docker-compose/06-exercise-add-a-web-front-end-to-sniplink/README.md) | - | [`commands.sh`](lessons/m07-multi-container-apps-with-docker-compose/06-exercise-add-a-web-front-end-to-sniplink/commands.sh) |
 | 7 | [Exercise Solution](lessons/m07-multi-container-apps-with-docker-compose/07-exercise-solution/README.md) | 5 | [`commands.sh`](lessons/m07-multi-container-apps-with-docker-compose/07-exercise-solution/commands.sh) |
-| 8 | [Quiz](lessons/m07-multi-container-apps-with-docker-compose/08-quiz/README.md) | - | read only |
 
 ### Module 8: Publish Docker Images
 
 | # | Lesson | Code files | Run it |
 |---|---|---|---|
-| 1 | [Rationale for Publishing](lessons/m08-publish-docker-images/01-rationale-for-publishing/README.md) | - | read only |
-| 2 | [Registries](lessons/m08-publish-docker-images/02-registries/README.md) | - | read only |
 | 3 | [Publishing an Image](lessons/m08-publish-docker-images/03-publishing-an-image/README.md) | 1 | [`commands.sh`](lessons/m08-publish-docker-images/03-publishing-an-image/commands.sh) |
 | 4 | [Docker Hub](lessons/m08-publish-docker-images/04-docker-hub/README.md) | - | [`commands.sh`](lessons/m08-publish-docker-images/04-docker-hub/commands.sh) |
 | 5 | [Run an Image on Another Machine](lessons/m08-publish-docker-images/05-run-an-image-on-another-machine/README.md) | - | [`commands.sh`](lessons/m08-publish-docker-images/05-run-an-image-on-another-machine/commands.sh) |
-| 6 | [Exercise: Publish an Image and Run a Container on Another Machine](lessons/m08-publish-docker-images/06-exercise-publish-an-image-and-run-a-container-on-another-mac/README.md) | - | see README |
 | 7 | [Exercise Solution](lessons/m08-publish-docker-images/07-exercise-solution/README.md) | 1 | [`commands.sh`](lessons/m08-publish-docker-images/07-exercise-solution/commands.sh) |
 | 8 | [Private Registries](lessons/m08-publish-docker-images/08-private-registries/README.md) | - | [`commands.sh`](lessons/m08-publish-docker-images/08-private-registries/commands.sh) |
 | 9 | [Size Matters](lessons/m08-publish-docker-images/09-size-matters/README.md) | 3 | [`commands.sh`](lessons/m08-publish-docker-images/09-size-matters/commands.sh) |
 | 10 | [BuildKit, Cache Mounts, and Multi-Platform Images](lessons/m08-publish-docker-images/10-buildkit-cache-mounts-and-multi-platform-images/README.md) | 1 | [`commands.sh`](lessons/m08-publish-docker-images/10-buildkit-cache-mounts-and-multi-platform-images/commands.sh) |
-| 11 | [Quiz](lessons/m08-publish-docker-images/11-quiz/README.md) | - | read only |
 
 ### Module 9: Secure Your Images
 
@@ -175,7 +126,6 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 2 | [Minimal Base Images and Digest Pinning](lessons/m09-secure-your-images/02-minimal-base-images-and-digest-pinning/README.md) | - | [`commands.sh`](lessons/m09-secure-your-images/02-minimal-base-images-and-digest-pinning/commands.sh) |
 | 3 | [Handling Secrets](lessons/m09-secure-your-images/03-handling-secrets/README.md) | 3 | [`commands.sh`](lessons/m09-secure-your-images/03-handling-secrets/commands.sh) |
 | 4 | [Scanning Images and SBOMs with Docker Scout and Trivy](lessons/m09-secure-your-images/04-scanning-images-and-sboms-with-docker-scout-and-trivy/README.md) | - | [`commands.sh`](lessons/m09-secure-your-images/04-scanning-images-and-sboms-with-docker-scout-and-trivy/commands.sh) |
-| 5 | [Quiz](lessons/m09-secure-your-images/05-quiz/README.md) | - | read only |
 
 ### Module 10: Forget SDK Installs
 
@@ -185,7 +135,6 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 2 | [Building Rationally: Easy CI](lessons/m10-forget-sdk-installs/02-building-rationally-easy-ci/README.md) | 1 | [`commands.sh`](lessons/m10-forget-sdk-installs/02-building-rationally-easy-ci/commands.sh) |
 | 3 | [Multi-Stage Dockerfiles](lessons/m10-forget-sdk-installs/03-multi-stage-dockerfiles/README.md) | 4 | [`commands.sh`](lessons/m10-forget-sdk-installs/03-multi-stage-dockerfiles/commands.sh) |
 | 4 | [The Edit-Run Loop: Hot Reload and Dev Containers](lessons/m10-forget-sdk-installs/04-the-edit-run-loop-hot-reload-and-dev-containers/README.md) | 2 | [`commands.sh`](lessons/m10-forget-sdk-installs/04-the-edit-run-loop-hot-reload-and-dev-containers/commands.sh) |
-| 5 | [Quiz](lessons/m10-forget-sdk-installs/05-quiz/README.md) | - | read only |
 
 ### Module 11: Docker with Common Development Profiles
 
@@ -197,7 +146,6 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 4 | [PHP](lessons/m11-docker-with-common-development-profiles/04-php/README.md) | 4 | [`commands.sh`](lessons/m11-docker-with-common-development-profiles/04-php/commands.sh) |
 | 5 | [.NET Core](lessons/m11-docker-with-common-development-profiles/05-net-core/README.md) | 5 | [`commands.sh`](lessons/m11-docker-with-common-development-profiles/05-net-core/commands.sh) |
 | 6 | [Python](lessons/m11-docker-with-common-development-profiles/06-python/README.md) | 5 | [`commands.sh`](lessons/m11-docker-with-common-development-profiles/06-python/commands.sh) |
-| 7 | [Quiz](lessons/m11-docker-with-common-development-profiles/07-quiz/README.md) | - | read only |
 
 ### Module 12: More About Running Containers
 
@@ -209,8 +157,6 @@ Every implementation of the slug algorithm (Node.js API, Go, Java, Node.js, PHP,
 | 4 | [Reclaim Your Disk](lessons/m12-more-about-running-containers/04-reclaim-your-disk/README.md) | - | [`commands.sh`](lessons/m12-more-about-running-containers/04-reclaim-your-disk/commands.sh) |
 | 5 | [Orchestration Basics](lessons/m12-more-about-running-containers/05-orchestration-basics/README.md) | 3 | [`commands.sh`](lessons/m12-more-about-running-containers/05-orchestration-basics/commands.sh) |
 | 6 | [Troubleshooting Common Errors](lessons/m12-more-about-running-containers/06-troubleshooting-common-errors/README.md) | - | [`commands.sh`](lessons/m12-more-about-running-containers/06-troubleshooting-common-errors/commands.sh) |
-| 7 | [Quiz](lessons/m12-more-about-running-containers/07-quiz/README.md) | - | read only |
-| 8 | [Conclusion](lessons/m12-more-about-running-containers/08-conclusion/README.md) | - | read only |
 
 ## What was tested
 
