@@ -1,0 +1,9 @@
+{
+  "name": "sniplink-node-profile",
+  "version": "1.0.0",
+  "author": "Mian Basam Ahmad",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.3.0" }
+}

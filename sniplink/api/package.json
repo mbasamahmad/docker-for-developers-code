@@ -1,0 +1,22 @@
+{
+  "name": "sniplink-api",
+  "version": "1.0.0",
+  "description": "SnipLink URL shortener API for the Docker for Developers course",
+  "author": "Mian Basam Ahmad",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "redis": "^6.4.0"
+  }
+}

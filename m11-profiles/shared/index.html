@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SnipLink slug service</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; }
+    input { width: 70%; padding: .5rem; } button { padding: .5rem 1rem; }
+    pre { background: #f6f8fa; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>SnipLink slug service</h1>
+  <form id="f">
+    <input id="url" type="url" placeholder="https://example.com" required>
+    <button>Get code</button>
+  </form>
+  <pre id="out">The JSON response appears here.</pre>
+  <script>
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const url = encodeURIComponent(document.getElementById("url").value);
+      const res = await fetch(`/api/slug?url=${url}&length=7`);
+      document.getElementById("out").textContent = JSON.stringify(await res.json(), null, 2);
+    });
+  </script>
+</body>
+</html>

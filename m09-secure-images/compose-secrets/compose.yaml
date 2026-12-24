@@ -1,0 +1,50 @@
+# SnipLink's database and API with the password passed as a secret file, not an environment variable.
+name: sniplink-secrets
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: sniplink
+      POSTGRES_DB: sniplink
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ../../sniplink/db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sniplink -d sniplink"]
+      interval: 5s
+      retries: 10
+
+  cache:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ../../sniplink/api
+      target: prod
+    environment:
+      DATABASE_URL_FILE: /run/secrets/database_url
+      REDIS_URL: redis://cache:6379
+    secrets: [database_url]
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  database_url:
+    file: ./secrets/database_url.txt
+
+volumes:
+  db-data:

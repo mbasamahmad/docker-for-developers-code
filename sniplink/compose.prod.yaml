@@ -1,0 +1,17 @@
+# Production overrides: use published images, cap resources, rotate logs.
+# Use with: docker compose -f compose.yaml -f compose.prod.yaml up -d
+services:
+  web:
+    image: ghcr.io/mian-basam/sniplink-web:${SNIPLINK_VERSION:-1.0.0}
+  api:
+    image: ghcr.io/mian-basam/sniplink-api:${SNIPLINK_VERSION:-1.0.0}
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

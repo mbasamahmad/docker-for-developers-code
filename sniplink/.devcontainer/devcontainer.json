@@ -1,0 +1,14 @@
+{
+  "name": "SnipLink",
+  "dockerComposeFile": ["../compose.yaml", "../compose.dev.yaml"],
+  "service": "api",
+  "workspaceFolder": "/app",
+  "runServices": ["api", "db", "cache"],
+  "forwardPorts": [3000],
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint"]
+    }
+  },
+  "remoteUser": "node"
+}

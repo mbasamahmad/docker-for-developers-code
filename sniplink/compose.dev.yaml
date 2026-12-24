@@ -1,0 +1,10 @@
+# Development overrides: run the api's dev target with file watching.
+# Use with: docker compose -f compose.yaml -f compose.dev.yaml up --watch
+services:
+  api:
+    build:
+      target: dev
+    environment:
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
