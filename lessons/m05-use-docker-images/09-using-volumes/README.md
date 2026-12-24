@@ -18,7 +18,7 @@ docker run -d --name sniplink-db \
   -e POSTGRES_PASSWORD=devpass \
   -e POSTGRES_USER=sniplink \
   -v links-data:/var/lib/postgresql \
-  postgres:18-alpine
+  postgres:19-alpine
 ```
 
 **Run in a terminal**
@@ -38,7 +38,7 @@ docker run -d --name sniplink-db-2 \
   -e POSTGRES_PASSWORD=devpass \
   -e POSTGRES_USER=sniplink \
   -v links-data:/var/lib/postgresql \
-  postgres:18-alpine
+  postgres:19-alpine
 docker exec sniplink-db-2 psql -U sniplink -c "SELECT * FROM links;"
 ```
 

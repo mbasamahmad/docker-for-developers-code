@@ -49,7 +49,7 @@ console.log(`${url} -> ${slug(url, length)}`);
 **File: `m06-create-images/05-slug-cli-param/Dockerfile`**
 
 ```dockerfile
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY slug.js ./
 ENV SLUG_LENGTH=7

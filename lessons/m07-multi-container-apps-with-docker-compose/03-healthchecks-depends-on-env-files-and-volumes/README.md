@@ -19,7 +19,7 @@ Run every step at once with `bash commands.sh` from anywhere, or copy the comman
 
 ```yaml
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sniplink -d sniplink"]
       interval: 5s
@@ -104,7 +104,7 @@ services:
           path: ./api/package.json
 
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: sniplink
       POSTGRES_DB: sniplink

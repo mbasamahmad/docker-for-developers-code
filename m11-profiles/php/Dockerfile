@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM php:8.4-apache
+FROM php:8.6-apache
 # Drop the default port 80 site and use our 8080 site instead.
 RUN sed -i 's/^Listen 80$//' /etc/apache2/ports.conf \
  && a2dissite 000-default

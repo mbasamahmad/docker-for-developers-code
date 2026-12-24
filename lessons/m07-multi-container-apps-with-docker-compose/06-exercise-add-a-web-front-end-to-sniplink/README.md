@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: sniplink
       POSTGRES_DB: sniplink

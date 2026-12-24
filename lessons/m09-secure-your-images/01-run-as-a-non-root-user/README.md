@@ -32,7 +32,7 @@ uid=0(root) gid=0(root) groups=0(root)
 # syntax=docker/dockerfile:1
 
 # ---- base: shared by the dev and prod targets ----
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 WORKDIR /app
 COPY package.json package-lock.json ./
 

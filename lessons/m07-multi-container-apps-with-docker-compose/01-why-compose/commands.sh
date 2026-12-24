@@ -11,7 +11,7 @@ docker network create sniplink-private
 docker volume create sniplink-db-data
 docker run -d --name db --network sniplink-private \
   -e POSTGRES_USER=sniplink -e POSTGRES_DB=sniplink -e POSTGRES_PASSWORD=change-me \
-  -v sniplink-db-data:/var/lib/postgresql postgres:18-alpine
+  -v sniplink-db-data:/var/lib/postgresql postgres:19-alpine
 docker run -d --name cache --network sniplink-private redis:8-alpine
 docker build -t sniplink-api ./api
 docker run -d --name api --network sniplink-private -p 3000:3000 \

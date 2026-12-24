@@ -21,7 +21,7 @@ docker scout quickview sniplink-api:1.0.0
 ```text
   Target     │  sniplink-api:1.0.0   │    0C     1H     2M     0L
     digest   │  4f1c...              │
-  Base image │  node:24-alpine       │    0C     1H     2M     0L
+  Base image │  node:26-alpine       │    0C     1H     2M     0L
 ```
 
 **Run in a terminal**

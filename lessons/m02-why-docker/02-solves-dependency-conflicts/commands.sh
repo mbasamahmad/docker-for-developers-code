@@ -7,5 +7,5 @@ REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
 
 # ---- Step 1 ----
 cd "$REPO"
-docker run --rm node:24-alpine node --version
+docker run --rm node:26-alpine node --version
 docker run --rm node:18-alpine node --version

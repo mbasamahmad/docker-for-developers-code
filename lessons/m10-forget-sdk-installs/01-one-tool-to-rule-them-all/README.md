@@ -26,8 +26,8 @@ ok   github.com/mian-basam/docker-for-developers-code/sniplink-edge 0.004s
 **Run in a terminal**
 
 ```bash
-docker run --rm node:24-alpine node --version
-docker run --rm python:3.14-slim python -c "import sys; print(sys.version)"
+docker run --rm node:26-alpine node --version
+docker run --rm python:3.15-slim python -c "import sys; print(sys.version)"
 docker run --rm -v "$PWD":/src -w /src golang:1.27-alpine go vet ./...
 ```
 

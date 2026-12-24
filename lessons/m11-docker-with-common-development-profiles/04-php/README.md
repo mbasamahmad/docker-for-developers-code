@@ -2,7 +2,7 @@
 
 **Module 11: Docker with Common Development Profiles** · Lesson 4 · REFRESHED
 
-*Serve the slug service with Apache and PHP 8.4, running as an unprivileged user.*
+*Serve the slug service with Apache and PHP 8.6, running as an unprivileged user.*
 
 **Run commands from:** `m11-profiles/php`
 
@@ -108,7 +108,7 @@ Listen 8080
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-FROM php:8.4-apache
+FROM php:8.6-apache
 # Drop the default port 80 site and use our 8080 site instead.
 RUN sed -i 's/^Listen 80$//' /etc/apache2/ports.conf \
  && a2dissite 000-default

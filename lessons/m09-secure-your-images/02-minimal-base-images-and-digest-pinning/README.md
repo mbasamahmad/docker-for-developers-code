@@ -13,13 +13,13 @@ Run every step at once with `bash commands.sh` from anywhere, or copy the comman
 **Run in a terminal**
 
 ```bash
-docker buildx imagetools inspect node:24-alpine
+docker buildx imagetools inspect node:26-alpine
 ```
 
 **Expected output (IDs, sizes and times will differ on your machine)**
 
 ```text
-Name:      docker.io/library/node:24-alpine
+Name:      docker.io/library/node:26-alpine
 MediaType: application/vnd.oci.image.index.v1+json
 Digest:    sha256:<digest>
 ```
@@ -27,5 +27,5 @@ Digest:    sha256:<digest>
 **Dockerfile snippet**
 
 ```dockerfile
-FROM node:24-alpine@sha256:<digest>
+FROM node:26-alpine@sha256:<digest>
 ```

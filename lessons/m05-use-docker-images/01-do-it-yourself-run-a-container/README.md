@@ -29,7 +29,7 @@ Status: Downloaded newer image for debian:13-slim
 **Run in a terminal**
 
 ```bash
-docker run --rm node:24-alpine node -e '
+docker run --rm node:26-alpine node -e '
 const c = require("crypto");
 const A = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 let n = c.createHash("sha256").update(process.argv[1]).digest().readUIntBE(0, 6), s = "";

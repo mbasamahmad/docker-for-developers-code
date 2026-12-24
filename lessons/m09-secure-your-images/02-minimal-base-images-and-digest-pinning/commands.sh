@@ -7,4 +7,4 @@ REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
 
 # ---- Step 1 ----
 cd "$REPO/sniplink/api"
-docker buildx imagetools inspect node:24-alpine
+docker buildx imagetools inspect node:26-alpine

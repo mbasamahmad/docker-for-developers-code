@@ -17,7 +17,7 @@ Run every step at once with `bash commands.sh` from anywhere, or copy the comman
 **File: `m06-create-images/03-slug-cli/Dockerfile`**
 
 ```dockerfile
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY slug.js ./
 ENTRYPOINT ["node", "slug.js"]

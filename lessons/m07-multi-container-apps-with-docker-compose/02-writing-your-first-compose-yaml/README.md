@@ -253,7 +253,7 @@ CREATE INDEX IF NOT EXISTS links_url_idx ON links (url);
 # syntax=docker/dockerfile:1
 
 # ---- base: shared by the dev and prod targets ----
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 WORKDIR /app
 COPY package.json package-lock.json ./
 
@@ -298,7 +298,7 @@ name: sniplink
 
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: sniplink
       POSTGRES_DB: sniplink
